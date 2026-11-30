@@ -17,6 +17,7 @@ import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { BookModal } from './components/BookModal';
 import ProfilePopup from './components/ProfilePopup';
+import WhatsAppButton from "./components/WhatsAppButton";
 
 export default function App() {
   const cart = useCart();
@@ -129,6 +130,7 @@ export default function App() {
         <Categories onPick={pickCategory} />
 
         <Testimonials />
+        <WhatsAppButton />
 
         <Newsletter />
       </main>
