@@ -1,0 +1,355 @@
+
+/* =========================================
+   FOLIO - FAN DECK
+========================================= */
+
+.fd {
+  --fd-card-width: 205px;
+  --fd-card-height: 320px;
+  --fd-gold: #d8b672;
+
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 20px;
+  color: #f1e8d6;
+}
+
+.fd__hand {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+
+/* Individual cards */
+
+.fd__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: var(--fd-card-width);
+  height: var(--fd-card-height);
+
+  margin-left: calc(var(--fd-card-width) / -2);
+  margin-top: calc(var(--fd-card-height) / -2);
+
+  padding: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(216, 182, 114, 0.35);
+  border-radius: 9px;
+
+  background: #17171b;
+  color: #fff;
+
+  cursor: pointer;
+  transform-origin: 50% 105%;
+
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.38),
+    0 28px 55px rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 560ms cubic-bezier(0.22, 0.75, 0.25, 1),
+    box-shadow 420ms ease,
+    border-color 350ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+/* Compact resting stack */
+
+.fd[data-open="false"] .fd__card {
+  transform:
+    translate(
+      calc(var(--i) * 3px),
+      calc(var(--i) * 3px)
+    )
+    rotate(calc(var(--i) * 1.2deg));
+}
+
+/* Spread into a fan */
+
+.fd[data-open="true"] .fd__card {
+  transform:
+    translate(
+      var(--fan-x),
+      var(--fan-y)
+    )
+    rotate(var(--fan-r));
+}
+
+/* Hovered card lifts slightly */
+
+.fd[data-open="true"] .fd__card[data-over="true"] {
+  transform:
+    translate(
+      var(--fan-x),
+      calc(var(--fan-y) - 16px)
+    )
+    rotate(var(--fan-r))
+    scale(1.025);
+
+  border-color: rgba(216, 182, 114, 0.75);
+
+  box-shadow:
+    0 25px 45px rgba(0, 0, 0, 0.48),
+    0 0 20px rgba(216, 182, 114, 0.12);
+}
+
+/* Clicked card lifts clear of the hand */
+
+.fd__card[data-lift="true"] {
+  transform:
+    translate(
+      var(--fan-x),
+      calc(var(--fan-y) - 95px)
+    )
+    rotate(0deg)
+    scale(1.045);
+
+  border-color: var(--fd-gold);
+
+  box-shadow:
+    0 35px 65px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(216, 182, 114, 0.18);
+}
+
+/* Book artwork */
+
+.fd__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #17171b;
+}
+
+.fd__art > .cover {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 8px;
+}
+
+/* Controls */
+
+.fd__ctl {
+  position: relative;
+  z-index: 120;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  min-height: 58px;
+  margin-top: 4px;
+}
+
+.fd__ctl button {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(216, 182, 114, 0.42);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--fd-gold);
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.fd__ctl button:hover:not(:disabled) {
+  background: var(--fd-gold);
+  color: #14100a;
+  border-color: var(--fd-gold);
+}
+
+.fd__ctl button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fd__ctl span {
+  min-width: 190px;
+  color: #d7c9ae;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Discover selected book */
+
+.fd__discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 10px;
+  padding: 11px 20px;
+
+  border: 1px solid rgba(216, 182, 114, 0.45);
+  border-radius: 40px;
+
+  background: rgba(216, 182, 114, 0.07);
+  color: #e5c78d;
+
+  font-size: 12px;
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.fd__discover:hover {
+  background: var(--fd-gold);
+  color: #14100a;
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 960px) {
+  .fd {
+    --fd-card-width: 180px;
+    --fd-card-height: 285px;
+  }
+
+  .fd__hand {
+    height: 390px;
+  }
+
+  .fd[data-open="true"] .fd__card {
+    transform:
+      translate(
+        calc(var(--fan-x) * 0.82),
+        var(--fan-y)
+      )
+      rotate(var(--fan-r));
+  }
+
+  .fd[data-open="true"] .fd__card[data-over="true"] {
+    transform:
+      translate(
+        calc(var(--fan-x) * 0.82),
+        calc(var(--fan-y) - 16px)
+      )
+      rotate(var(--fan-r))
+      scale(1.025);
+  }
+
+  .fd__card[data-lift="true"] {
+    transform:
+      translate(
+        calc(var(--fan-x) * 0.82),
+        calc(var(--fan-y) - 85px)
+      )
+      rotate(0deg)
+      scale(1.04);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .fd {
+    --fd-card-width: 140px;
+    --fd-card-height: 220px;
+  }
+
+  .fd__hand {
+    height: 310px;
+    max-width: 100%;
+  }
+
+  .fd[data-open="true"] .fd__card {
+    transform:
+      translate(
+        calc(var(--fan-x) * 0.48),
+        calc(var(--fan-y) * 0.8)
+      )
+      rotate(var(--fan-r));
+  }
+
+  .fd[data-open="true"] .fd__card[data-over="true"] {
+    transform:
+      translate(
+        calc(var(--fan-x) * 0.48),
+        calc(var(--fan-y) * 0.8 - 12px)
+      )
+      rotate(var(--fan-r))
+      scale(1.02);
+  }
+
+  .fd__card[data-lift="true"] {
+    transform:
+      translate(
+        calc(var(--fan-x) * 0.48),
+        calc(var(--fan-y) * 0.8 - 65px)
+      )
+      rotate(0deg)
+      scale(1.04);
+  }
+
+  .fd__ctl {
+    gap: 12px;
+  }
+
+  .fd__ctl span {
+    min-width: 145px;
+    font-size: 12px;
+  }
+
+  .fd__ctl button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fd__card,
+  .fd__ctl button,
+  .fd__discover {
+    transition: none !important;
+  }
+}
+/* Move Fan Deck slightly upward */
+.hero-stage {
+  position: relative;
+  top: -40px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+  .hero-stage {
+    top: -15px;
+  }
+}
