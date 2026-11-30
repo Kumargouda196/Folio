@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 
-import { books, categories } from '../data/books';
+import { books, categories, priceFor } from '../data/books';
 import { BookCard } from './BookCard';
 import { Reveal } from './Reveal';
 
@@ -19,7 +19,7 @@ export function Shelf({
   onOpen,
   onAdd,
   searchQuery = '',
-  onSearchChange = () => {}
+  onSearchChange = () => { }
 }) {
   const [sort, setSort] = useState('featured');
   const [sortOpen, setSortOpen] = useState(false);
@@ -61,13 +61,21 @@ export function Shelf({
       return matchesCategory && matchesTerm;
     });
 
+
     if (sort === 'price-asc') {
-      return [...result].sort((a, b) => a.price - b.price);
+      return [...result].sort(
+        (a, b) =>
+          priceFor(a, 'Paperback') - priceFor(b, 'Paperback')
+      );
     }
 
     if (sort === 'price-desc') {
-      return [...result].sort((a, b) => b.price - a.price);
+      return [...result].sort(
+        (a, b) =>
+          priceFor(b, 'Paperback') - priceFor(a, 'Paperback')
+      );
     }
+
 
     if (sort === 'rating') {
       return [...result].sort((a, b) => b.rating - a.rating);

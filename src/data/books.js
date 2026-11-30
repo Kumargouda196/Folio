@@ -12,7 +12,11 @@ export const books = [
         title: "The Cartographer's Sleep",
         author: 'Mira Halloway',
         category: 'Fiction',
-        price: 24,
+        prices: {
+            hardcover: 799,
+            paperback: 499,
+            ebook: 199,
+        },
         rating: 4.8,
         reviews: 1284,
         blurb: 'A mapmaker begins drawing coastlines that do not exist yet — and wakes each morning to find them rising from the sea. A quiet, luminous novel about the places we invent to survive the ones we left behind.',
@@ -30,7 +34,11 @@ export const books = [
         title: 'Quiet Machines',
         author: 'Elias Roth',
         category: 'Design',
-        price: 32,
+        prices: {
+            hardcover: 1099,
+            paperback: 699,
+            ebook: 299,
+        },
         rating: 4.7,
         reviews: 642,
         blurb: 'An award-winning study of the objects that ask nothing of us: the chair, the lamp, the dial. Roth argues that restraint is the loudest form of craft, illustrated across two hundred archival plates.',
@@ -48,7 +56,11 @@ export const books = [
         title: 'A Field Guide to Almost',
         author: 'Nora Vance',
         category: 'Poetry',
-        price: 18,
+        prices: {
+            hardcover: 499,
+            paperback: 299,
+            ebook: 149,
+        },
         rating: 4.9,
         reviews: 903,
         blurb: 'Sixty poems about near-misses, half-remembered songs and the hour before rain. Vance writes with the precision of someone who has been paying very close attention to ordinary afternoons.',
@@ -66,7 +78,11 @@ export const books = [
         title: 'The Longest Tuesday',
         author: 'Samuel Okonkwo',
         category: 'Fiction',
-        price: 21,
+        prices: {
+            hardcover: 699,
+            paperback: 299,
+            ebook: 199,
+        },
         rating: 4.6,
         reviews: 517,
         blurb: 'A city loses an entire day and nobody can agree on what happened inside it. Told across seven strangers whose lives quietly fold into one another, this is a warm, funny novel about collective memory.',
@@ -83,7 +99,11 @@ export const books = [
         title: 'Notes on Silence',
         author: 'Ingrid Solberg',
         category: 'Philosophy',
-        price: 26,
+        prices: {
+            hardcover: 799,
+            paperback: 499,
+            ebook: 199,
+        },
         rating: 4.8,
         reviews: 731,
         blurb: 'What does it mean to be still in a culture of noise? Solberg gathers a decade of notebooks, monastery visits and late-night walks into a generous argument for attention as a moral practice.',
@@ -101,7 +121,11 @@ export const books = [
         title: 'Orbit of Small Things',
         author: 'Priya Raman',
         category: 'Sci-Fi',
-        price: 23,
+        prices: {
+            hardcover: 899,
+            paperback: 499,
+            ebook: 249,
+        },
         rating: 4.7,
         reviews: 1102,
         blurb: 'A maintenance crew on a decommissioned space station keeps receiving postcards from a planet that was never inhabited. Tender, strange and unexpectedly funny — science fiction with a very human heart.',
@@ -119,7 +143,11 @@ export const books = [
         title: 'The Honest Hustle',
         author: 'Marcus Bell',
         category: 'Business',
-        price: 29,
+        prices: {
+            hardcover: 799,
+            paperback: 499,
+            ebook: 199,
+        },
         rating: 4.5,
         reviews: 866,
         blurb: 'A practical, refreshingly unglamorous guide to building a small company you can be proud of. Bell covers pricing, hiring and the art of saying no — with worksheets instead of hype.',
@@ -136,7 +164,11 @@ export const books = [
         title: 'Salt & Other Seasons',
         author: 'June Marchetti',
         category: 'Poetry',
-        price: 19,
+        prices: {
+            hardcover: 499,
+            paperback: 299,
+            ebook: 149,
+        },
         rating: 4.6,
         reviews: 388,
         blurb: 'Four sequences for four seasons, written on a fishing boat off the Ligurian coast. Marchetti’s lines are short, salt-bright and full of weather.',
@@ -153,7 +185,11 @@ export const books = [
         title: 'How to Read a Room',
         author: 'Dana Whitfield',
         category: 'Design',
-        price: 34,
+        prices: {
+            hardcover: 999,
+            paperback: 699,
+            ebook: 299,
+        },
         rating: 4.8,
         reviews: 455,
         blurb: 'An interior designer’s field notes on light, proportion and the emotional weight of a doorway. Part memoir, part manual, and entirely full of ideas you can use in a rented flat.',
@@ -170,7 +206,11 @@ export const books = [
         title: 'The Glass Orchard',
         author: 'Theo Lindqvist',
         category: 'Fiction',
-        price: 27,
+        prices: {
+            hardcover: 799,
+            paperback: 499,
+            ebook: 199,
+        },
         rating: 4.4,
         reviews: 296,
         blurb: 'Three generations of a family keep a greenhouse of impossible fruit, and a granddaughter returns to ask what it was all for. A slow-burning, atmospheric novel about inheritance.',
@@ -187,7 +227,11 @@ export const books = [
         title: 'Maps for the Restless',
         author: 'Amara Diallo',
         category: 'Philosophy',
-        price: 22,
+        prices: {
+            hardcover: 699,
+            paperback: 399,
+            ebook: 199,
+        },
         rating: 4.7,
         reviews: 604,
         blurb: 'A philosopher of movement asks why we treat staying put as the default. Drawing on letters, migrations and long train journeys, Diallo makes a case for productive restlessness.',
@@ -204,7 +248,11 @@ export const books = [
         title: 'Last Light Over Vega',
         author: 'Kenji Mori',
         category: 'Sci-Fi',
-        price: 25,
+        prices: {
+            hardcover: 999,
+            paperback: 599,
+            ebook: 199,
+        },
         rating: 4.9,
         reviews: 1573,
         blurb: 'The last observatory on Earth has one night of clear sky before the storms arrive. Mori’s debut is a devastating, beautifully engineered story about looking up and letting go.',
@@ -219,11 +267,21 @@ export const books = [
     },
 ];
 export const getBook = (id) => books.find((book) => book.id === id);
+
 export const priceFor = (book, format) => {
-    if (format === 'Paperback')
-        return Math.max(9, book.price - 5);
-    if (format === 'eBook')
-        return Math.max(6, book.price - 9);
-    return book.price;
+    if (format === 'Hardcover') {
+        return book.prices.hardcover;
+    }
+
+    if (format === 'Paperback') {
+        return book.prices.paperback;
+    }
+
+    if (format === 'eBook') {
+        return book.prices.ebook;
+    }
+
+    return book.prices.hardcover;
 };
+
 export const spotlightBook = books[4];

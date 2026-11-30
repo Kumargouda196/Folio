@@ -99,7 +99,7 @@ export function CartDrawer({ open, onClose, cart }) {
         {cart.lines.length > 0 && (<footer className="drawer-foot">
           <div className="summary-row">
             <span>Subtotal</span>
-            <span>${cart.subtotal.toFixed(2)}</span>
+            <span>{formatPrice(cart.subtotal)}</span>
           </div>
           <div className="summary-row">
             <span>Shipping</span>
